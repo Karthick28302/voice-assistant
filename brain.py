@@ -2,6 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from openai import OpenAI
+from retrieve import retrieve
 
 load_dotenv()
 client = OpenAI(
@@ -16,10 +17,14 @@ history = [
 
 def reply(text: str) -> str:
     history.append({"role": "user", "content": text})
+    messages = history[:1] + history[1:][-9:]
+    context = retrieve(text)
+    if context:
+        messages.insert(1, {"role": "system", "content": f"Use these notes if relevant:\n{context}"})
     try:
         result = client.chat.completions.create(
             model="openai/gpt-oss-20b",
-            messages=history[:1] + history[1:][-9:],
+            messages=messages,
             reasoning_effort="low",
         )
     except Exception as error:

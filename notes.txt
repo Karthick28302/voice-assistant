@@ -1,0 +1,3 @@
+The Voice assistant project user ElevenLabs for speech.
+The replies come from the gpt-oss-20b model on Groq.
+The next project is an Amazon bestsellers analysis using pandas.
